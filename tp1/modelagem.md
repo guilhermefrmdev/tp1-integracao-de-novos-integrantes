@@ -19,7 +19,7 @@ Entidades e seus atributos:
 - Tutor:
     - `id_tutor`(chave primária), `nome`, `cpf`, `cargo`, `id_departamento`(chave estrangeira), `quant_integrantes`(quantidade de integrantes que está responsável)
 - Professor:
-    - `id_professor`(chave primária), `id_integrante`(chave estrangeira), `nome`, `cpf`, `data_nasc`, `especialidade`, `id_curso`(chave estrangeira)
+    - `id_professor`(chave primária), `id_integrante`(chave estrangeira), `especialidade`, `id_curso`(chave estrangeira)
 
 
 ## DER (imagem legível, notação Chen ou Crow’s Foot)
