@@ -75,9 +75,9 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | 2 | POSSUI | Organização (1,1) | Departamento (1,N) | 1:N | |
 | 3 | GERENCIA | Departamento (1,1) | Gerente (1,1) | 1:1 |  |
 | 4 | LOTA | Departamento (1,1) | Integrante (1,N) | 1:N | |
-| 6 | LECIONA | Professor (0,N) | Curso (1,N) | N:N | `data_inicio` |
-| 7 | **CURSA** | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
-| 8 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
+| 5 | LECIONA | Professor (0,N) | Curso (1,N) | N:N | `data_inicio` |
+| 6 | **CURSA** | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
+| 7 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
 
 
 ### Regras
