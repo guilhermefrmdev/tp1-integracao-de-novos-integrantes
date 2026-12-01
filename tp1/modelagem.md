@@ -3,8 +3,8 @@
 
 
 ## MER (texto/tabela com entidades, atributos, chaves, relacionamentos, regras)
-Entidades e seus atributos:
-- Organizacao:
+### Entidades e seus atributos:
+- Organização:
     - `cnpj`(chave primária), `nome`, `tipo`, `data_criacao`, `id_admin`(chave estrangeira), `quant_func`(quantidade de funcionários)
 - Departamento:
     - `id_departamento`(chave primária), `nome`, `sigla`, `id_gerente`(chave estrangeira), `email`, `telefone`, `quant_func`(quantidade de funcionários)
@@ -21,6 +21,15 @@ Entidades e seus atributos:
 - Professor:
     - `id_professor`(chave primária), `id_integrante`(chave estrangeira), `especialidade`, `id_curso`(chave estrangeira)
 
+### Relações:
+- Organização precisa possuir um administrador: <br>``Organização 1:1 Administrador``
+- Organização pode ter N departamentos mas todo departamento precisa pertencer a uma organização: <br>``Organização 1:N Departamento``
+- Departamento pode possuir apenas um gerente e gerente precisa gerenciar um departamento : <br>``Departamento 1:1 Gerente``
+- Departamento que pode ter N integrantes e todo integrante precisar possuir a um departamento: <br>``Departamento 1:N Integrante``
+- Departamento que pode ter N cursos e todo curso precisa pertencer a um departamento: <br>``Departamento 1:N Curso``
+- Curso que pode possuir apenas um professor e todo professor precisa pertencer a um curso : <br>``Curso 1:1 Professor``
+- Cursos que  podem possuir N integrantes e integrantes que podem participar de N cursos: <br>``Curso N:N Integrante``
+- Tutor que pode possuir N integrantes e integrantes que podem possuir um tutor: <br>``Tutor 1:N Integrante``
 
 ## DER (imagem legível, notação Chen ou Crow’s Foot)
 
