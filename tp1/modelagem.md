@@ -13,13 +13,13 @@
 - Administrador:
     - `id_admin`(chave primária), `nome`, `cpf`, `data_nasc`(data de nascimento), `especialidade`
 - Gerente:
-    - `id_gerente`(chave primária), `matricula`, `nome`, `cpf`, `data_nasc`(data de nascimento), `especialidade`   
+    - `matricula`(chave primária), `nome`, `cpf`, `data_nasc`(data de nascimento), `especialidade`   
 - Integrante:
-    - `id_integrante`(chave primaria), `matricula`, `nome`, `cpf`, `data_nasc`, `telefone`, `email`, ``cargo``, `id_departamento`(chave estrangeira), `id_tutor`(chave estrangeira), `status_integracao`, `data_fim_integracao`
+    - `matricula`(chave primária), `nome`, `cpf`, `data_nasc`, `telefone`, `email`, ``cargo``, `id_departamento`(chave estrangeira), `id_tutor`(chave estrangeira), `status_integracao`, `data_fim_integracao`
 - Tutor:
-    - `id_tutor`(chave primária), `nome`, `cpf`, `cargo`, `id_departamento`(chave estrangeira), `quant_integrantes`(quantidade de integrantes que está responsável)
+    - `matricula`(chave primária), `nome`, `cpf`, `cargo`, `id_departamento`(chave estrangeira), `quant_integrantes`(quantidade de integrantes que está responsável)
 - Professor:
-    - `id_professor`(chave primária), `id_integrante`(chave estrangeira), `especialidade`, `id_curso`(chave estrangeira)
+    - `id_professor`(chave primária), `matricula`(chave estrangeira), `especialidade`, `id_curso`(chave estrangeira)
 
 ### Relações:
 - Organização precisa possuir um administrador: <br>``Organização 1:1 Administrador``
