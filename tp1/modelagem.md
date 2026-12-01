@@ -28,7 +28,7 @@
 - Departamento que pode ter N integrantes e todo integrante precisar pertencer a apenas um departamento: <br>``Departamento 1:N Integrante``
 - Departamento que pode ter N cursos e todo curso precisa pertencer a apenas um departamento: <br>``Departamento 1:N Curso``
 - Curso que pode possuir apenas um professor e todo professor precisa pertencer a apenas um curso : <br>``Curso 1:1 Professor``
-- Cursos que  podem possuir N integrantes e integrantes que podem participar de N cursos: <br>``Curso N:N Integrante``
+- Cursos que  podem possuir N integrantes e integrantes que podem participar de N cursos; possui atributos próprios `progresso` e `concluido`: <br>``Curso N:N Integrante``
 - Tutor que pode possuir N integrantes e integrantes que podem possuir apenas um tutor: <br>``Tutor 1:N Integrante``
 
 ## DER (imagem legível, notação Chen ou Crow’s Foot)
