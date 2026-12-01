@@ -8,8 +8,8 @@
     - `cnpj`(chave primária), `nome`, `tipo`, `data_criacao`, `id_admin`(chave estrangeira), `quant_func`(quantidade de funcionários)
 - Departamento:
     - `id_departamento`(chave primária), `nome`, `sigla`, `id_gerente`(chave estrangeira), `email`, `telefone`, `quant_func`(quantidade de funcionários)
-- Curso:
-    - `id_curso`(chave primária), `nome`, `carga_horaria`, `id_departamento`(chave estrangeira), `id_professor`(chave estrangeira)
+- Curso(entidade fraca, depende de Departamento):
+    - `id_curso`(chave primária), `id_departamento`(chave primária estrangeira),  `nome`, `carga_horaria`, `id_professor`(chave estrangeira)
 - Administrador:
     - `id_admin`(chave primária), `nome`, `cpf`, `data_nasc`(data de nascimento), `especialidade`
 - Gerente:
@@ -18,8 +18,8 @@
     - `matricula`(chave primária), `nome`, `cpf`, `data_nasc`, `telefone`, `email`, ``cargo``, `id_departamento`(chave estrangeira), `id_tutor`(chave estrangeira), `status_integracao`, `data_fim_integracao`
 - Tutor:
     - `matricula`(chave primária), `nome`, `cpf`, `cargo`, `id_departamento`(chave estrangeira), `quant_integrantes`(quantidade de integrantes que está responsável)
-- Professor:
-    - `id_professor`(chave primária), `matricula`(chave estrangeira), `especialidade`, `id_curso`(chave estrangeira)
+- Professor(entidade fraca, depende de integrante):
+    - `id_professor`(chave primária), `matricula`(chave primária estrangeira), `especialidade`, `id_curso`(chave estrangeira)
 
 ### Relações:
 - Organização precisa possuir um administrador: <br>``Organização 1:1 Administrador``
