@@ -100,7 +100,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 [Link para o arquivo draw.io](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Diagrama%20Entidade-Relacionamento&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1zUQhJ_QU7Mr0MnwHlc_xT4Nyfjtw8QE3%26export%3Ddownload)
 
-![Diagrama Entidade-Relacionamento](../docs/assets/der.png)
+![Diagrama Entidade-Relacionamento](https://drive.google.com/uc?export=view&id=1c0Ab3GHWcr4oQeoSFMJ398pI2Gr_Qnba)
 
 ## Esquema Relacional (tabelas, colunas, PK/FK, observações)
 
