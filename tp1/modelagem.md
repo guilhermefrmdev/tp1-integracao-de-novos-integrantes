@@ -98,7 +98,9 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ## DER (imagem legível, notação Chen ou Crow’s Foot)
 
+[Link para o arquivo draw.io](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Diagrama%20Entidade-Relacionamento&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1zUQhJ_QU7Mr0MnwHlc_xT4Nyfjtw8QE3%26export%3Ddownload)
 
+![Diagrama Entidade-Relacionamento](../docs/assets/der.png)
 
 ## Esquema Relacional (tabelas, colunas, PK/FK, observações)
 
