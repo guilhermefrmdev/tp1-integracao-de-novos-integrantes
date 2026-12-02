@@ -124,7 +124,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 **Consulta:** Quantos departamentos possuem mais de 10 funcionários?
 
-**Como o modelo responde:** A entidade Departamento possui o atributo quant_func, que indica o número de funcionários que pertencem ao departamento, e com ele podemos filtrar quais departamentos possuem mais de 10 funcionários.
+**Como o modelo responde:** O atributo derivado `quant_func` da entidade Departamento é calculado pela contagem dos integrantes vinculados a cada departamento por meio do atributo `id_departamento` da entidade Integrante. Selecionam-se os departamentos com `quant_func > 10` e conta-se quantos atendem a essa condição, obtendo a quantidade de departamentos que possuem mais de 10 funcionários.
 
 ### Consulta 3
 
