@@ -34,30 +34,66 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | RBD04 | Armazenar os gerentes dos departamentos             | Armazenar os gerentes dos departamentos com sua designação (matrícula, nome, cpf, data de nascimento, especialidade)   
 | RBD05 | Armazenar informações dos tutores            | Armazenar os dados dos tutores de cada departamento (código identificador, nome, cpf, cargo, departamento que ele está incluído, quantidade de novos integrantes que está responsável)                   |                                                                |
 | RBD06 | Armazenar os cursos de cada departamento            | Armazenar os cursos de cada departamento (código do curso, nome, carga horária, departamento que ele está incluído, professor que leciona)                   |
-| RBD07 | Armazenar os professores de cada curso              | Armazenar os professores de cada curso, associando qual curso que leciona (código professor, nome, cpf, data de nascimento, especialidade, códico do curso)                                                    |
+| RBD07 | Armazenar os professores de cada curso              | Armazenar os professores de cada curso, associando qual curso que leciona (código professor, nome, cpf, data de nascimento, especialidade)                                                    |
 | RBD08 | Armazenar os integrantes da instituição             | Armazenar os integrantes da organização, com sua associação com o departamento (matricula, nome, cpf, data de nascimento, e-mail, contato, cargo ou vínculo, departamento que ele está incluído, tutor, status da integração, data prevista para fim da integração)           |
 | RBD09 | Armazenar o ranking de conhecimento                 | Armazenar o ranking de conhecimento dos integrantes (cpf do integrante, quantidade de cursos concluidos, posição no ranking, carga horária total de cursos estudados)                                 |
 | RBD10 | Armazenar o progresso dos cursos dos integrantes    | Armazenar o progresso dos cursos feitos pelos integrantes (entidade fraca) (cpf do integrante, código do curso, progresso, concluído (True or False)) |
 | RBD11 | Armazenar dados dos processos internos para consulta    | Catalogar os processos organizacionais (identificador, título, objetivo, passo a passo, público-alvo, prazo médio e data de atualização) e os documentos de apoio (manuais, normativas e formulários, tipo, link/conteúdo e data de publicação) |
 
-### Regras de negócio:
-- A Organização só pode ter 1 Administrador
-- A Organização pode ter N Departamentos
-- Somente o Administrador pode criar Departamentos
-- O Administrador não pode criar cursos
-- Cada um dos departamentos só pode ter 1 Gerente
-- Cada Departamento pode ter N Integrantes
-- Cada Departamento pode ter N Cursos
-- Cada Curso pode ter somente 1 Professor
-- Um Professor também é um Integrante
-- Cada Integrante pode fazer N Cursos
-- Cada Integrante tem que estar em somente 1 Departamento
-- Cada tutor pode ter N integrantes
-- cada integrante só pode ter um tutor
-
 
 ## MER (texto/tabela com entidades, atributos, chaves, relacionamentos, regras)
 
+**Termos usados:** `(PK)` chave primária, `(FK)` chave estrangeira, *(derivado)* atributo calculável a partir de outros dados, `(mín,máx)` ao lado de uma entidade indica a quantidade que .
+
+### Entidades e seus atributos
+
+| Entidade | Atributos | Chaves e observações |
+|---|---|---|
+| **Organização** | `cnpj`, `nome`, `tipo`, `data_criacao`, `id_admin`, `quant_func` *(derivado)* | PK: `cnpj`. FK: `id_admin` → Administrador |
+| **Administrador** | `id_admin`, `nome`, `cpf`, `data_nasc`, `especialidade` | PK: `id_admin`. `cpf` único. Não é Integrante |
+| **Departamento** | `id_departamento`, `nome`, `sigla`, `email`, `telefone`, `quant_func` *(derivado)*, `cnpj`, `id_gerente` | PK: `id_departamento`. FKs: `cnpj` → Organização; `id_gerente` → Gerente |
+| **Integrante** (supertipo) | `matricula`, `nome`, `cpf`, `data_nasc`, `telefone`, `email`, `cargo`, `id_departamento` | PK: `matricula`. `cpf` único. FK: `id_departamento` → Departamento |
+| **Tutor** (subtipo) | `matricula`, `quant_integrantes` *(derivado)* | PK/FK: `matricula` → Integrante.|
+| **Gerente** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante |
+| **Professor** (subtipo) | `matricula`, `especialidade`, `numero_curso` | PK/FK: `matricula` → Integrante; FK: `numero_curso` → Curso |
+| **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria`, `matricula_professor` | PK composta: `id_departamento` (FK identificadora) + **`numero_curso` (chave parcial**, 1, 2, 3... dentro de cada departamento). FK: `matricula_professor` → Professor |
+
+### Hierarquia (generalização/especialização)
+
+**Integrante** → **Tutor**, **Gerente**, **Professor**
+- **Parcial:** existem integrantes que não são de nenhum subtipo (integrantes comuns).
+- **Estratégia de mapeamento (justificativa):** uma tabela para o supertipo e **uma tabela por subtipo**, com a PK do subtipo sendo também FK do supertipo.
+  - A tabela única com coluna "tipo" não serve, porque geraria muitos campos com NULL para integrantes comuns.
+  - Tabelas só de subtipos repetiriam `nome`, `cpf` e demais atributos comuns.
+  - Os subtipos têm atributos e relacionamentos próprios (Tutor acompanha, Gerente gerencia, Professor leciona), e as FKs apontam direto para a tabela do subtipo correto.
+
+### Relacionamentos
+
+| # | Relacionamento | Entidade A (mín,máx) | Entidade B (mín,máx) | Tipo | Atributos do relacionamento |
+|---|---|---|---|---|---|
+| 1 | ADMINISTRA | Organização (1,1) | Administrador (1,1) | 1:1 | |
+| 2 | POSSUI | Organização (1,1) | Departamento (1,N) | 1:N | |
+| 3 | GERENCIA | Departamento (1,1) | Gerente (1,1) | 1:1 |  |
+| 4 | LOTA | Departamento (1,1) | Integrante (1,N) | 1:N | |
+| 5 | LECIONA | Professor (0,N) | Curso (1,N) | N:N | `data_inicio` |
+| 6 | **CURSA** | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
+| 7 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
+
+
+### Regras
+
+-  A Organização tem exatamente 1 Administrador, e cada Administrador administra apenas 1 Organização. O Administrador **não** é Integrante.
+-  A Organização tem N Departamentos, e cada Departamento pertence a exatamente 1 Organização.
+-  Somente o Administrador cria Departamentos e designa Gerentes. *(regra de aplicação)*
+-  Cada Departamento tem exatamente 1 Gerente, e cada Gerente gerencia somente 1 Departamento, o mesmo em que está lotado.
+-  O Administrador não cria cursos; somente o Gerente do departamento cria cursos e atividades práticas. *(regra de aplicação)*
+-  Todo Integrante pertence a **exatamente 1** Departamento.
+-  A hierarquia de Integrante é parcial; um integrante pode ou não pertencer a um subtipo.
+-  Um Tutor acompanha N novos integrantes; cada novo integrante tem no máximo 1 Tutor. Tutor e integrante devem ser do **mesmo** Departamento.
+-  O Tutor é designado por um Gerente do mesmo Departamento.
+-  Cada Curso pertence a 1 Departamento, e `numero_curso` é único dentro do Departamento (entidade fraca).
+-  Cada Curso tem N Professores; um Professor pode lecionar N cursos. Todo Professor é Integrante.
+-  Um Integrante pode cursar N cursos, e um curso pode ser cursado por N integrantes. `progresso` varia de 0 a 100, `concluido` só é verdadeiro com `progresso = 100`, e `data_conclusao ≥ data_inicio`.
 
 
 ## DER (imagem legível, notação Chen ou Crow’s Foot)
