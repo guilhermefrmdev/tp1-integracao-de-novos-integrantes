@@ -57,6 +57,8 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | **Gerente** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante |
 | **Professor** (subtipo) | `matricula`, `especialidade`, `numero_curso` | PK/FK: `matricula` → Integrante; FK: `numero_curso` → Curso |
 | **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria`, `matricula_professor` | PK composta: `id_departamento` (FK identificadora) + **`numero_curso` (chave parcial**, 1, 2, 3... dentro de cada departamento). FK: `matricula_professor` → Professor |
+| **Processo** (entidade **fraca** de Departamento) | `id_departamento`, `num_processo`, `titulo`, `objetivo`, `pubico_alvo`, `passo_a_passo`,`data_atualizacao`  | PK composta: `id_departamento` (Fk identificadora) + `num_processo` (chave parcial). Fk: `id_departamento` → Departamento|
+| **Documento_apoio** (entidade **fraca** de Processo) | `id_departamento`, `num_processo`, `num_documento`, `titulo`,`tipo`, `conteudo`, `data_publicacao`  | PK composta: (`id_departamento`,`num_processo`) (Fk composta identificadora → Processo) + , `num_documento` (chave parcial).|
 
 ### Hierarquia (generalização/especialização)
 
@@ -78,6 +80,8 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | 5 | LECIONA | Professor (0,N) | Curso (1,N) | N:N | `data_inicio` |
 | 6 | **CURSA** | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
 | 7 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
+| 8 | DEFINE | Departamento (1,1) | Processo (0,N) | 1:N
+| 9 | APOIA | Processo (1,1) | Documento_Apoia (0,N) | 1:N | |
 
 
 ### Regras
@@ -94,6 +98,8 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 -  Cada Curso pertence a 1 Departamento, e `numero_curso` é único dentro do Departamento (entidade fraca).
 -  Cada Curso tem N Professores; um Professor pode lecionar N cursos. Todo Professor é Integrante.
 -  Um Integrante pode cursar N cursos, e um curso pode ser cursado por N integrantes. `progresso` varia de 0 a 100, `concluido` só é verdadeiro com `progresso = 100`, e `data_conclusao ≥ data_inicio`.
+- Cada Processo pertence a exatamente 1 Departamento, e `num_processo` é único dentro do Departamento (entidade fraca). Ele registra `titulo`, `objetivo`, `publico-alvo`, `passo_a_passo`, e `data_de_atualizacao`.
+- Cada Documento de Apoio pertence a exatamente 1 Processo, e `num_documento` é único dentro do Processo (entidade fraca). O `tipo` é manual, normativa ou formulário.
 
 
 ## DER (imagem legível, notação Chen ou Crow’s Foot)
