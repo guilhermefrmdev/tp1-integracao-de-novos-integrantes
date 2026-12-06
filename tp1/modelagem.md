@@ -110,6 +110,98 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ## Amostra mínima de dados (5–10 tuplas relevantes) em formato de tabela
 
+## Amostra mínima de dados (5–10 tuplas relevantes) em formato de tabela
+
+### ADMINISTRADOR (2 tuplas)
+
+| id_admin | nome | cpf | data_nasc | especialidade |
+|---|---|---|---|---|
+| 1 | Ricardo Menezes | 200.000.001-01 | 1976-03-08 | Gestão Empresarial |
+| 2 | Patrícia Gondim | 200.000.002-02 | 1983-09-21 | Administração Pública |
+
+### ORGANIZACAO (2 tuplas)
+
+| cnpj | nome | tipo | data_criacao | id_admin | quant_func *(derivado)* |
+|---|---|---|---|---|---|
+| 33.333.333/0001-33 | Nordeste Digital Ltda. | Empresa privada | 2012-06-15 | 1 | 9 |
+| 44.444.444/0001-44 | Fundação Cariri Futuro | Instituição pública | 2022-02-10 | 2 | 1 |
+
+### DEPARTAMENTO (3 tuplas)
+
+| id_departamento | nome | sigla | email | telefone | quant_func *(derivado)* | cnpj | id_gerente |
+|---|---|---|---|---|---|---|---|
+| D01 | Desenvolvimento de Software | DEV | dev@nordestedigital.exemplo.com | (88) 3600-0001 | 5 | 33.333.333/0001-33 | 2001 |
+| D02 | Gestão de Pessoas | GP | gp@nordestedigital.exemplo.com | (88) 3600-0002 | 4 | 33.333.333/0001-33 | 2002 |
+| D03 | Coordenação Pedagógica | CPE | cpe@caririfuturo.exemplo.org | (88) 3600-0003 | 1 | 44.444.444/0001-44 | 2003 |
+
+### INTEGRANTE (10 tuplas)
+
+| matricula | nome | cpf | data_nasc | telefone | email | cargo | id_departamento | matricula_tutor |
+|---|---|---|---|---|---|---|---|---|
+| 2001 | Henrique Barros | 100.000.001-01 | 1979-04-17 | (88) 98888-0001 | henrique.barros@exemplo.com | Gerente de Desenvolvimento | D01 | NULL |
+| 2002 | Luciana Torres | 100.000.002-02 | 1981-12-22 | (88) 98888-0002 | luciana.torres@exemplo.com | Gerente de Gestão de Pessoas | D02 | NULL |
+| 2003 | Antônio Sampaio | 100.000.003-03 | 1972-08-30 | (88) 98888-0003 | antonio.sampaio@exemplo.com | Coordenador Pedagógico | D03 | NULL |
+| 2004 | Viviane Rocha | 100.000.004-04 | 1990-11-05 | (88) 98888-0004 | viviane.rocha@exemplo.com | Desenvolvedora Sênior | D01 | NULL |
+| 2005 | Eduardo Franco | 100.000.005-05 | 1992-01-26 | (88) 98888-0005 | eduardo.franco@exemplo.com | Analista de Pessoas | D02 | NULL |
+| 2006 | Camila Nunes | 100.000.006-06 | 1987-06-12 | (88) 98888-0006 | camila.nunes@exemplo.com | Engenheira de Software | D01 | NULL |
+| 2007 | Gustavo Araújo | 100.000.007-07 | 1989-03-19 | (88) 98888-0007 | gustavo.araujo@exemplo.com | Analista de Treinamento | D02 | NULL |
+| 2008 | Isabela Freitas | 100.000.008-08 | 2000-10-14 | (88) 98888-0008 | isabela.freitas@exemplo.com | Desenvolvedora Júnior | D01 | 2004 |
+| 2009 | Thiago Mendes | 100.000.009-09 | 1998-05-03 | (88) 98888-0009 | thiago.mendes@exemplo.com | Assistente Administrativo | D02 | 2005 |
+| 2010 | Larissa Cunha | 100.000.010-10 | 2003-12-09 | (88) 98888-0010 | larissa.cunha@exemplo.com | Estagiária de TI | D01 | 2004 |
+
+### TUTOR (2 tuplas)
+
+| matricula | quant_integrantes *(derivado)* |
+|---|---|
+| 2004 | 2 |
+| 2005 | 1 |
+
+### GERENTE (3 tuplas)
+
+| matricula | especialidade |
+|---|---|
+| 2001 | Engenharia de Software e Gestão de Equipes |
+| 2002 | Desenvolvimento Organizacional |
+| 2003 | Gestão Pedagógica |
+
+### PROFESSOR (2 tuplas)
+
+| matricula | especialidade | numero_curso |
+|---|---|---|
+| 2006 | Engenharia de Software | 1 |
+| 2007 | Treinamento Corporativo | 1 |
+
+### CURSO (5 tuplas)
+
+| id_departamento | numero_curso | nome | carga_horaria | matricula_professor |
+|---|---|---|---|---|
+| D01 | 1 | Onboarding Técnico e Ferramentas | 6 | 2006 |
+| D01 | 2 | Git e Versionamento | 4 | 2006 |
+| D01 | 3 | Segurança no Desenvolvimento | 8 | 2006 |
+| D02 | 1 | Cultura e Valores da Organização | 3 | 2007 |
+| D02 | 2 | Processos Administrativos Internos | 5 | 2007 |
+
+### LECIONA (5 tuplas)
+
+| matricula_professor | id_departamento | numero_curso | data_inicio |
+|---|---|---|---|
+| 2006 | D01 | 1 | 2026-01-12 |
+| 2006 | D01 | 2 | 2026-01-12 |
+| 2006 | D01 | 3 | 2026-02-02 |
+| 2007 | D02 | 1 | 2026-01-19 |
+| 2007 | D02 | 2 | 2026-02-09 |
+
+### CURSA (7 tuplas)
+
+| matricula | id_departamento | numero_curso | data_inicio | data_conclusao | progresso | concluido |
+|---|---|---|---|---|---|---|
+| 2008 | D01 | 1 | 2026-02-02 | 2026-02-06 | 100 | TRUE |
+| 2008 | D01 | 2 | 2026-02-09 | NULL | 70 | FALSE |
+| 2008 | D01 | 3 | 2026-03-02 | NULL | 25 | FALSE |
+| 2009 | D02 | 1 | 2026-02-04 | 2026-02-05 | 100 | TRUE |
+| 2009 | D02 | 2 | 2026-02-16 | 2026-03-06 | 100 | TRUE |
+| 2010 | D01 | 1 | 2026-02-03 | 2026-02-10 | 100 | TRUE |
+| 2010 | D01 | 2 | 2026-02-12 | NULL | 0 | FALSE |
 
 
 ## 3–5 consultas em linguagem natural que o BD deve responder
