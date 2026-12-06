@@ -103,6 +103,77 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 ![Diagrama Entidade-Relacionamento](https://drive.google.com/uc?export=view&id=1c0Ab3GHWcr4oQeoSFMJ398pI2Gr_Qnba)
 
 ## Esquema Relacional (tabelas, colunas, PK/FK, observações)
+### Organização
+| CNPJ_(PK) | Nome | Tipo | Data_criacao | Quant_func (derivada) | id_admin_(FK) |
+|:---:|---|---|:---:|:---:|:---:|
+| | | | | | |
+
+### Administrador
+| id_admin_(PK) | Nome | CPF | Data_nasc | Especialidade |
+|:---:|---|---|---|---|
+| | | | | |
+
+### Departamento
+| id_depart_(PK) | Nome | Telefone | Sigla | Email | Quant_func_(derivada) | id_gerente_(FK) | CNPJ_(FK) |
+|:---:|---|:---:|:---:|:---|:---:|:---:|:---:|
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+
+### Integrante
+| Matricula_(PK) | CPF_(PK) | Nome | Data_nasc | Cargo | Telefone | Email | id_depart_(FK) |
+|:---:|:---:|:---|:---:|:---|:---:|:---|:---:|
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+
+
+### Tutor
+| Matricula_(PK/FK) | Quant_integrantes (derivada) |
+|:---:|:---:|
+| | |
+| | |
+| | |
+
+### Gerente
+| Matricula_(PK/FK) | Especialidade |
+|:---:|:---:|
+| | |
+| | |
+| | |
+
+### Professor
+| Matricula_(PK) | Especialidade |
+|:---:|:---|
+| | |
+| | |
+
+
+### Curso
+| id_departamento_(PK) | Numero_curso_(PK) | Nome | Carga_horária | Matricula_professor_(FK) |
+|:---:|:---:|:---|:---:|:---:|
+| | | | | |
+| | | | | |
+| | | | | |
+
+
+### Leciona
+| Matricula_professor_(PK/FK) | Numero_curso_(PK/FK) | data_inicio |
+|:---:|:---:|:---:|
+| | | |
+| | | |
+| | | |
+
+
+### Cursa
+| Matricula_integrante_(PK/FK) | Numero_curso_(PK/FK) | data_inicio | data_conclusao | progresso | concluido |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| | | | | | |
+| | | | | | |
+| | | | | | |
 
 
 
