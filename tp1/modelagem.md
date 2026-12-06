@@ -104,7 +104,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ## Esquema Relacional (tabelas, colunas, PK/FK, observações)
 ### Organização
-| CNPJ_(PK) | Nome | Tipo | Data_criacao | Quant_func (derivada) | id_admin_(FK) |
+| CNPJ_(PK) | Nome | Tipo | Data_criacao | Quant_func (derivada) | id_admin_(FK) → Administrador |
 |:---:|---|---|:---:|:---:|:---:|
 | | | | | | |
 
@@ -114,14 +114,14 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | | | | | |
 
 ### Departamento
-| id_depart_(PK) | Nome | Telefone | Sigla | Email | Quant_func_(derivada) | id_gerente_(FK) | CNPJ_(FK) |
+| id_depart_(PK) | Nome | Telefone | Sigla | Email | Quant_func_(derivada) | Matricula_(FK) → Gerente| CNPJ_(FK) → Organização |
 |:---:|---|:---:|:---:|:---|:---:|:---:|:---:|
 | | | | | | | | |
 | | | | | | | | |
 | | | | | | | | |
 
 ### Integrante
-| Matricula_(PK) | CPF_(PK) | Nome | Data_nasc | Cargo | Telefone | Email | id_depart_(FK) |
+| Matricula_(PK) | CPF_(PK) | Nome | Data_nasc | Cargo | Telefone | Email | id_depart_(FK) → Departamento |
 |:---:|:---:|:---|:---:|:---|:---:|:---|:---:|
 | | | | | | | | |
 | | | | | | | | |
@@ -132,28 +132,28 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 
 ### Tutor
-| Matricula_(PK/FK) | Quant_integrantes (derivada) |
+| Matricula_(PK/FK) → Integrante | Quant_integrantes (derivada) |
 |:---:|:---:|
 | | |
 | | |
 | | |
 
 ### Gerente
-| Matricula_(PK/FK) | Especialidade |
+| Matricula_(PK/FK) → Integrante | Especialidade |
 |:---:|:---:|
 | | |
 | | |
 | | |
 
 ### Professor
-| Matricula_(PK) | Especialidade |
+| Matricula_(PK) → Integrante | Especialidade |
 |:---:|:---|
 | | |
 | | |
 
 
 ### Curso
-| id_departamento_(PK) | Numero_curso_(PK) | Nome | Carga_horária | Matricula_professor_(FK) |
+| id_departamento_(PK) | Num_curso_(PK) | Nome | Carga_horária | Matricula_professor_(FK) → Professor |
 |:---:|:---:|:---|:---:|:---:|
 | | | | | |
 | | | | | |
@@ -161,7 +161,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 
 ### Leciona
-| Matricula_professor_(PK/FK) | Numero_curso_(PK/FK) | data_inicio |
+| Matricula_professor_(PK/FK) → Integrante | Num_curso_(PK/FK) → Curso | data_inicio |
 |:---:|:---:|:---:|
 | | | |
 | | | |
@@ -169,7 +169,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 
 ### Cursa
-| Matricula_integrante_(PK/FK) | Numero_curso_(PK/FK) | data_inicio | data_conclusao | progresso | concluido |
+| Matricula_integrante_(PK/FK) → Integrante | Num_curso_(PK/FK) → Curso | data_inicio | data_conclusao | progresso | concluido |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | | | | | | |
 | | | | | | |
