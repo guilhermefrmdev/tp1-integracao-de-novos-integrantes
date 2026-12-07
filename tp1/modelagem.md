@@ -124,7 +124,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 - O atributo Quant_func_dep é do tipo derivado e não é armazenado na tabela Departamento.
 
 ### Integrante
-| Matricula_(PK) | CPF_(UNIQUE) | Nome | Data_nasc | Cargo | Email | id_depart_(FK) → Departamento | Matricula_Tutor_(FK) → Tutor |
+| Matricula_(PK) | CPF_(UNIQUE) | Nome | Data_nasc | Cargo | Email | id_depart_(FK) → Departamento | Matricula_Tutor_(FK) → Tuto |
 |:---:|:---:|:---|:---:|:---|:---:|:---:|:---:|
 | | | | | | | | |
 | | | | | | | | |
@@ -173,7 +173,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | | | |
 | | | |
 
-- A tabela Curso possui chave primária composta por (id_departamento, Num_curso). Pela regra de integridade referencial, qualquer tabela que referencie Curso precisa herdar todos os atributos da sua chave primária.
+- A tabela Curso possui chave primária composta por (id_departamento, Num_curso). Por isso, toda FK que referencia Curso deve conter todos os atributos dessa chave, formando uma única FK composta: (id_departamento, Num_curso) → Curso (id_departamento, Num_curso).
 
 ### Cursa
 | Matricula_integrante_(PK/FK) → Integrante | id_departamento_(PK/FK) → Curso | Num_curso_(PK/FK) → Curso | data_inicio | data_conclusao | progresso | concluido |
@@ -181,7 +181,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | | | | | | |
 | | | | | | |
 
-- A tabela Curso possui chave primária composta por (id_departamento, Num_curso). Pela regra de integridade referencial, qualquer tabela que referencie Curso precisa herdar todos os atributos da sua chave primária.
+- A tabela Curso possui chave primária composta por (id_departamento, Num_curso). Por isso, toda FK que referencia Curso deve conter todos os atributos dessa chave, formando uma única FK composta: (id_departamento, Num_curso) → Curso (id_departamento, Num_curso).
 
 ## Normalização (DFs + 1FN/2FN/3FN com justificativa)
 
