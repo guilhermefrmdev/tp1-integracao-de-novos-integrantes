@@ -55,8 +55,8 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | **Integrante** (supertipo) | `matricula`, `nome`, `cpf`, `data_nasc`, `telefone`, `email`, `cargo`, `id_departamento` | PK: `matricula`. `cpf` único. FK: `id_departamento` → Departamento |
 | **Tutor** (subtipo) | `matricula`, `quant_integrantes` *(derivado)* | PK/FK: `matricula` → Integrante.|
 | **Gerente** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante |
-| **Professor** (subtipo) | `matricula`, `especialidade`, `numero_curso` | PK/FK: `matricula` → Integrante; FK: `numero_curso` → Curso |
-| **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria`, `matricula_professor` | PK composta: `id_departamento` (FK identificadora) + **`numero_curso` (chave parcial**, 1, 2, 3... dentro de cada departamento). FK: `matricula_professor` → Professor |
+| **Professor** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante|
+| **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria` | PK composta: `id_departamento` (FK identificadora) + `numero_curso` (chave parcial, 1, 2, 3... dentro de cada departamento)|
 
 ### Hierarquia (generalização/especialização)
 
@@ -75,9 +75,10 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | 2 | POSSUI | Organização (1,1) | Departamento (1,N) | 1:N | |
 | 3 | GERENCIA | Departamento (1,1) | Gerente (1,1) | 1:1 |  |
 | 4 | LOTA | Departamento (1,1) | Integrante (1,N) | 1:N | |
-| 5 | LECIONA | Professor (0,N) | Curso (1,N) | N:N | `data_inicio` |
-| 6 | **CURSA** | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
-| 7 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
+| 5 | OFERECE | Departamento (1,1) | Curso (0,N) | 1:N | |
+| 6 | LECIONA | Professor (0,N) | Curso (0,N) | N:M | `data_inicio` |
+| 7 | CURSA | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
+| 8 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
 
 
 ### Regras
