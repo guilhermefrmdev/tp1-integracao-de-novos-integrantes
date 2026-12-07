@@ -124,8 +124,8 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 - O atributo Quant_func_dep é do tipo derivado e não é armazenado na tabela Departamento.
 
 ### Integrante
-| Matricula_(PK) | CPF_(UNIQUE) | Nome | Data_nasc | Cargo | Email | id_depart_(FK) → Departamento | Matricula_Tutor_(FK) → Tuto |
-|:---:|:---:|:---|:---:|:---|:---:|:---:|:---:|
+| Matricula_(PK) | CPF_(UNIQUE) | Nome | Data_nasc | Cargo | Email | id_depart_(FK) → Departamento |
+|:---:|:---:|:---|:---:|:---|:---:|:---:|
 | | | | | | | | |
 | | | | | | | | |
 
@@ -136,7 +136,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | | | | | | | | |
 | | | | | | | | |
 
-- O Tabela Telefone é do tipo multivalorado (cada funcionário pode ter mais de um telefône).
+- O Tabela Telefone é do tipo multivalorado (cada integrante pode ter mais de um telefône).
 
 
 ### Tutor
@@ -166,6 +166,8 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | | | | | |
 | | | | | |
 
+- Curso é entidade fraca: depende de Departamento para ser identificado. Sua PK é composta por (id_departamento, Num_curso).
+
 
 ### Leciona
 | Matricula_professor_(PK/FK) → Professor | id_departamento_(PK/FK) → Curso | Num_curso_(PK/FK) → Curso | data_inicio |
@@ -182,6 +184,13 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | | | | | | |
 
 - A tabela Curso possui chave primária composta por (id_departamento, Num_curso). Por isso, toda FK que referencia Curso deve conter todos os atributos dessa chave, formando uma única FK composta: (id_departamento, Num_curso) → Curso (id_departamento, Num_curso).
+
+### Acompanha
+| Matricula_integrante_(PK/FK) → Integrante | Matricula_Tutor_(FK) → Tutor |
+|:---:|:---:|
+| | | | | | |
+| | | | | | |
+
 
 ## Normalização (DFs + 1FN/2FN/3FN com justificativa)
 
