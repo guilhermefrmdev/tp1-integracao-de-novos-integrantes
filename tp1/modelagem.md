@@ -110,8 +110,6 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ## Amostra mínima de dados (5–10 tuplas relevantes) em formato de tabela
 
-## Amostra mínima de dados (5–10 tuplas relevantes) em formato de tabela
-
 ### ADMINISTRADOR (2 tuplas)
 
 | id_admin | nome | cpf | data_nasc | especialidade |
