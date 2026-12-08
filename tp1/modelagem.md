@@ -55,8 +55,8 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | **Integrante** (supertipo) | `matricula`, `nome`, `cpf`, `data_nasc`, `telefone`, `email`, `cargo`, `id_departamento` | PK: `matricula`. `cpf` único. FK: `id_departamento` → Departamento |
 | **Tutor** (subtipo) | `matricula`, `quant_maxima_integrantes`, `quant_integrantes` *(derivado)* | PK/FK: `matricula` → Integrante.|
 | **Gerente** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante |
-| **Professor** (subtipo) | `matricula`, `especialidade`, `numero_curso` | PK/FK: `matricula` → Integrante; FK: `numero_curso` → Curso |
-| **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria` | PK composta: `id_departamento` (FK identificadora) + **`numero_curso` (chave parcial**, 1, 2, 3... dentro de cada departamento). FK: `matricula_professor` → Professor |
+| **Professor** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante|
+| **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria` | PK composta: `id_departamento` (FK identificadora) + `numero_curso` (chave parcial, 1, 2, 3... dentro de cada departamento)|
 
 ### Hierarquia (generalização/especialização)
 
@@ -75,9 +75,10 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | 2 | POSSUI | Organização (1,1) | Departamento (1,N) | 1:N | |
 | 3 | GERENCIA | Departamento (1,1) | Gerente (1,1) | 1:1 |  |
 | 4 | LOTA | Departamento (1,1) | Integrante (1,N) | 1:N | |
-| 5 | LECIONA | Professor (0,N) | Curso (1,N) | N:N | `data_inicio` |
-| 6 | **CURSA** | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
-| 7 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
+| 5 | OFERECE | Departamento (1,1) | Curso (0,N) | 1:N | |
+| 6 | LECIONA | Professor (0,N) | Curso (0,N) | N:M | `data_inicio` |
+| 7 | CURSA | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
+| 8 | ACOMPANHA | Tutor (0,1) | Integrante (0,N) | 1:N | |
 
 
 ### Regras
@@ -212,7 +213,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 **Consulta:** Quantos departamentos possuem mais de 10 funcionários?
 
-**Como o modelo responde:** A entidade Departamento possui o atributo quant_func, que indica o número de funcionários que pertencem ao departamento, e com ele podemos filtrar quais departamentos possuem mais de 10 funcionários.
+**Como o modelo responde:** O atributo derivado `quant_func` da entidade Departamento é calculado pela contagem dos integrantes vinculados a cada departamento por meio do atributo `id_departamento` da entidade Integrante. Selecionam-se os departamentos com `quant_func > 10` e conta-se quantos atendem a essa condição, obtendo a quantidade de departamentos que possuem mais de 10 funcionários.
 
 ### Consulta 3
 
