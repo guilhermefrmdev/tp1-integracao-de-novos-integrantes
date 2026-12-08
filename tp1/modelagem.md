@@ -171,7 +171,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ### Leciona
 | Matricula_professor_(PK/FK) → Professor | Num_curso_(PK/FK) → Curso | data_inicio |
-|:---:|:---:|:---:|:---:|
+|:---:|:---:|:---:|
 | | | |
 | | | |
 
