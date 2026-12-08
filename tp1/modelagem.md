@@ -170,20 +170,20 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 
 ### Leciona
-| Matricula_professor_(PK/FK) → Professor | id_departamento_(PK/FK) → Curso | Num_curso_(PK/FK) → Curso | data_inicio |
+| Matricula_professor_(PK/FK) → Professor | Num_curso_(PK/FK) → Curso | data_inicio |
 |:---:|:---:|:---:|:---:|
 | | | |
 | | | |
 
-- A tabela Curso possui chave primária composta por (id_departamento, Num_curso). Por isso, toda FK que referencia Curso deve conter todos os atributos dessa chave, formando uma única FK composta: (id_departamento, Num_curso) → Curso (id_departamento, Num_curso).
+- A tabela Curso possui chave primária composta por (id_departamento, Num_curso).
 
 ### Cursa
-| Matricula_integrante_(PK/FK) → Integrante | id_departamento_(PK/FK) → Curso | Num_curso_(PK/FK) → Curso | data_inicio | data_conclusao | progresso | concluido |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Matricula_integrante_(PK/FK) → Integrante | Num_curso_(PK/FK) → Curso | data_inicio | data_conclusao | progresso | concluido |
+|:---:|:---:|:---:|:---:|:---:|:---:|
 | | | | | | |
 | | | | | | |
 
-- A tabela Curso possui chave primária composta por (id_departamento, Num_curso). Por isso, toda FK que referencia Curso deve conter todos os atributos dessa chave, formando uma única FK composta: (id_departamento, Num_curso) → Curso (id_departamento, Num_curso).
+- A tabela Curso possui chave primária composta por (id_departamento, Num_curso).
 
 ### Acompanha
 | Matricula_integrante_(PK/FK) → Integrante | Matricula_Tutor_(FK) → Tutor |
