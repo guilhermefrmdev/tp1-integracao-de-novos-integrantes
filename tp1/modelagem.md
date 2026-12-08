@@ -38,7 +38,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | RBD08 | Armazenar os integrantes da instituição             | Armazenar os integrantes da organização, com sua associação com o departamento (matricula, nome, cpf, data de nascimento, e-mail, contato, cargo ou vínculo, departamento que ele está incluído, tutor, status da integração, data prevista para fim da integração)           |
 | RBD09 | Armazenar o ranking de conhecimento                 | Armazenar o ranking de conhecimento dos integrantes (cpf do integrante, quantidade de cursos concluidos, posição no ranking, carga horária total de cursos estudados)                                 |
 | RBD10 | Armazenar o progresso dos cursos dos integrantes    | Armazenar o progresso dos cursos feitos pelos integrantes (entidade fraca) (cpf do integrante, código do curso, progresso, concluído (True or False)) |
-| RBD11 | Armazenar dados dos processos internos para consulta    | Catalogar os processos organizacionais (identificador, título, objetivo, passo a passo, público-alvo, prazo médio e data de atualização) e os documentos de apoio (manuais, normativas e formulários, tipo, link/conteúdo e data de publicação) |
+
 
 
 ## MER (texto/tabela com entidades, atributos, chaves, relacionamentos, regras)
