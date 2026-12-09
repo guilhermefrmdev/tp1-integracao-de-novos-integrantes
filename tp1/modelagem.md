@@ -94,7 +94,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 -  O Tutor é designado por um Gerente do mesmo Departamento.
 -  Cada Curso pertence a 1 Departamento, e `numero_curso` é único dentro do Departamento (entidade fraca).
 -  Cada Curso tem N Professores; um Professor pode lecionar N cursos. Todo Professor é Integrante.
--  Um Integrante pode cursar N cursos, e um curso pode ser cursado por N integrantes. `progresso` varia de 0 a 100, `concluido` só é verdadeiro com `progresso = 100`, e `data_conclusao ≥ data_inicio`.
+-  Um Integrante pode cursar N cursos, e um curso pode ser cursado por N integrantes. `progresso` varia de 0 a 100.
 
 
 ## DER (imagem legível, notação Chen ou Crow’s Foot)
@@ -179,10 +179,10 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 - A tabela Curso possui chave primária composta por (id_departamento, Num_curso).
 
 ### Cursa
-| Matricula_integrante_(PK/FK) → Integrante | Num_curso_(PK/FK) → Curso | data_inicio | data_conclusao | progresso | concluido |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| | | | | | |
-| | | | | | |
+| Matricula_integrante_(PK/FK) → Integrante | Num_curso_(PK/FK) → Curso | data_inicio | data_conclusao | progresso |
+|:---:|:---:|:---:|:---:|:---:|
+| | | | | |
+| | | | | |
 
 - A tabela Curso possui chave primária composta por (id_departamento, Num_curso).
 
@@ -194,6 +194,34 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 
 ## Normalização (DFs + 1FN/2FN/3FN com justificativa)
+### DFs
+A maior parte das tabelas utiliza chaves primárias únicas(não compostas), eliminando a existência de dependências parciais, ou seja, predomina nas tabelas depências funcionais e funcionais totais.<br>
+Todas os atributos chaves determinam os demais atributos não_chaves:
+- **Organizacao**: `CNPJ` →  `Nome`, `Tipo`, `Data_criacao`, `id_admin`
+- **Administrador** : `id_admin` → `Nome`, `CPF`, `Data_nasc`, `Especialidade`
+- **Departamento**: `id_depart` → `Nome`, `Telefone`, `Sigla`,  `Email`, `Matricula_gerente`, `CNPJ`
+- **Integrante**:  `Matricula` → `CPF`, `Nome`, `Data_nasc`, `Cargo`, `Email`, `id_depart`
+- **Telefone**: `Matricula`, `Telefone` → (nenhum atributo não-chave; a tabela só tem a PK composta)
+- **Tutor**: `Matricula` → `Quant_maxima_integrante`
+- **Gerente**: `Matricula` → `Especialidade`
+- **Professor**: `Matricula` → `Especialidade`
+- **Curso**: `id_departamento`, `Num_curso` → `Nome`, `Carga_horaria`
+- **Leciona**: `Matricula_professor`, `Num_curso` → `data_inicio`
+- **Cursa**: `Matricula_integrante`,  `Num_curso` → `data_inicio`, `data_conclusao`, `progresso`
+- **Acompanha**: `Matricula_integrante` → `Matricula_tutor` <br>
+
+A tabela Cursa possui chave composta(`matricula_integrante` e `Num_curs`), mas todo atributo depende integralmente da junção dessas duas chaves primárias, e não apenas de uma, excluindo dependência parcial.<br>
+Os atributos não-chaves de todas as tabelas(ex.: `Departamento` com `Matricula_gerente` e `CNPJ_`) não determinam outros atributos, excluindo dependências transitivas.
+
+### 1FN
+Tivemos apenas **um problema** com atributos multivalorados, esse sendo `telefone` da tabela `Integrante`. Para solucionar, criamos uma tabela apenas para esse atributo: `Telefone`, que guarda os telefones de baseado na matrícula. Assim, as tabelas estão de acordo com a **1FN**.
+
+### 2FN
+As tabelas que possuem chaves composta(`Cursa` e `Leciona`) definem todos os atributos não-chaves da própria tabela, não havendo dependências parciais. Ao criar as tabelas, colocamos na tabela `Cursa` também o atributo `id_departamento`, isso causou uma dependência parcial, pois esse atributo dependia apenas da chave primária `Matrícula`, já que todo integrante só poderia participar de cursos do mesmo departamento. Para resolver, tiramos o atributo `id_departamento`, que está na tabela `Integrante`, resolvendo o problema da 2FN. Assim, as tabelas estão também dentro da **2FN**.
+
+### 3FN
+Como falado no tópico de DFs, todas os atributos não-chaves dependem exclusivamente da chave primária ou da junção de chaves primárias. Quando criamos a entidade `Cursa` tínhamos um atributo `concluido` que dependia de outro atributo não chave, criando uma dependência transitiva, depois que perecebemos excluímos esse atributo. Assim, todas as tabelas estão de acordo com a **3FN**.
+
 
 
 
