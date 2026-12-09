@@ -43,17 +43,17 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ## MER (texto/tabela com entidades, atributos, chaves, relacionamentos, regras)
 
-**Termos usados:** `(PK)` chave primária, `(FK)` chave estrangeira, *(derivado)* atributo calculável a partir de outros dados, `(mín,máx)` ao lado de uma entidade indica a quantidade que .
+**Termos usados:** `(PK)` chave primária, `(FK)` chave estrangeira, **(derivado)** atributo calculável a partir de outros dados, `(mín,máx)` ao lado de uma entidade indica a quantidade de relacionametos que ela pode possuir, **(multivalorado)** indica atributo não atômico(possue N valores).
 
 ### Entidades e seus atributos
 
 | Entidade | Atributos | Chaves e observações |
 |---|---|---|
-| **Organização** | `cnpj`, `nome`, `tipo`, `data_criacao`, `id_admin`, `quant_func` *(derivado)* | PK: `cnpj`. FK: `id_admin` → Administrador |
+| **Organização** | `cnpj`, `nome`, `tipo`, `data_criacao`, `id_admin`, `quant_func` **(derivado)** | PK: `cnpj`. FK: `id_admin` → Administrador |
 | **Administrador** | `id_admin`, `nome`, `cpf`, `data_nasc`, `especialidade` | PK: `id_admin`. `cpf` único. Não é Integrante |
-| **Departamento** | `id_departamento`, `nome`, `sigla`, `email`, `telefone`, `quant_func` *(derivado)*, `cnpj`, `id_gerente` | PK: `id_departamento`. FKs: `cnpj` → Organização; `id_gerente` → Gerente |
-| **Integrante** (supertipo) | `matricula`, `nome`, `cpf`, `data_nasc`, `telefone`, `email`, `cargo`, `id_departamento` | PK: `matricula`. `cpf` único. FK: `id_departamento` → Departamento |
-| **Tutor** (subtipo) | `matricula`, `quant_integrantes` *(derivado)* | PK/FK: `matricula` → Integrante.|
+| **Departamento** | `id_departamento`, `nome`, `sigla`, `email`, `telefone`, `quant_func` **(derivado)**, `cnpj`, `id_gerente` | PK: `id_departamento`. FKs: `cnpj` → Organização; `id_gerente` → Gerente |
+| **Integrante** (supertipo) | `matricula`, `nome`, `cpf`, `data_nasc`, `telefone` *(multivalorado)*, `email`, `cargo`, `id_departamento` | PK: `matricula`. `cpf` único. FK: `id_departamento` → Departamento |
+| **Tutor** (subtipo) | `matricula`, `quant_integrantes` **(derivado)** | PK/FK: `matricula` → Integrante.|
 | **Gerente** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante |
 | **Professor** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante|
 | **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria` | PK composta: `id_departamento` (FK identificadora) + `numero_curso` (chave parcial, 1, 2, 3... dentro de cada departamento)|
@@ -85,9 +85,9 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 -  A Organização tem exatamente 1 Administrador, e cada Administrador administra apenas 1 Organização. O Administrador **não** é Integrante.
 -  A Organização tem N Departamentos, e cada Departamento pertence a exatamente 1 Organização.
--  Somente o Administrador cria Departamentos e designa Gerentes. *(regra de aplicação)*
+-  Somente o Administrador cria Departamentos e designa Gerentes. **(regra de aplicação)**
 -  Cada Departamento tem exatamente 1 Gerente, e cada Gerente gerencia somente 1 Departamento, o mesmo em que está lotado.
--  O Administrador não cria cursos; somente o Gerente do departamento cria cursos e atividades práticas. *(regra de aplicação)*
+-  O Administrador não cria cursos; somente o Gerente do departamento cria cursos e atividades práticas. **(regra de aplicação)**
 -  Todo Integrante pertence a **exatamente 1** Departamento.
 -  A hierarquia de Integrante é parcial; um integrante pode ou não pertencer a um subtipo.
 -  Um Tutor acompanha N novos integrantes; cada novo integrante tem no máximo 1 Tutor. Tutor e integrante devem ser do **mesmo** Departamento.
