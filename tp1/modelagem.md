@@ -33,8 +33,8 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | RBD03 | Armazenar os departamentos e seus atributos         | Armazenar cada departamento da organização (código do departamento, nome, sigla, gerente do departamento, contato (e-mail e telefone), quantidade de funcionários)                                                           |
 | RBD04 | Armazenar os gerentes dos departamentos             | Armazenar os gerentes dos departamentos com sua designação (matrícula, nome, cpf, data de nascimento, especialidade)   
 | RBD05 | Armazenar informações dos tutores            | Armazenar os dados dos tutores de cada departamento (código identificador, nome, cpf, cargo, departamento que ele está incluído, quantidade de novos integrantes que está responsável)                   |                                                                |
-| RBD06 | Armazenar os cursos de cada departamento            | Armazenar os cursos de cada departamento (código do curso, nome, carga horária, departamento que ele está incluído, professor que leciona)                   |
-| RBD07 | Armazenar os professores de cada curso              | Armazenar os professores de cada curso, associando qual curso que leciona (código professor, nome, cpf, data de nascimento, especialidade)                                                    |
+| RBD06 | Armazenar os cursos de cada departamento            | Armazenar os cursos de cada departamento (código do curso, nome, carga horária, departamento que ele está incluído)                   |
+| RBD07 | Armazenar os professores de cada curso              | Armazenar os professores de cada curso, associando quais cursos que leciona (código professor, nome, cpf, data de nascimento, especialidade)                                                    |
 | RBD08 | Armazenar os integrantes da instituição             | Armazenar os integrantes da organização, com sua associação com o departamento (matricula, nome, cpf, data de nascimento, e-mail, contato, cargo ou vínculo, departamento que ele está incluído, tutor, status da integração, data prevista para fim da integração)           |
 | RBD09 | Armazenar o ranking de conhecimento                 | Armazenar o ranking de conhecimento dos integrantes (cpf do integrante, quantidade de cursos concluidos, posição no ranking, carga horária total de cursos estudados)                                 |
 | RBD10 | Armazenar o progresso dos cursos dos integrantes    | Armazenar o progresso dos cursos feitos pelos integrantes (entidade fraca) (cpf do integrante, código do curso, progresso, concluído (True or False)) |
@@ -43,17 +43,17 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ## MER (texto/tabela com entidades, atributos, chaves, relacionamentos, regras)
 
-**Termos usados:** `(PK)` chave primária, `(FK)` chave estrangeira, *(derivado)* atributo calculável a partir de outros dados, `(mín,máx)` ao lado de uma entidade indica a quantidade que .
+**Termos usados:** `(PK)` chave primária, `(FK)` chave estrangeira, **(derivado)** atributo calculável a partir de outros dados, `(mín,máx)` ao lado de uma entidade indica a quantidade de relacionametos que ela pode possuir, **(multivalorado)** indica atributo não atômico(possue N valores).
 
 ### Entidades e seus atributos
 
 | Entidade | Atributos | Chaves e observações |
 |---|---|---|
-| **Organização** | `cnpj`, `nome`, `tipo`, `data_criacao`, `id_admin`, `quant_func` *(derivado)* | PK: `cnpj`. FK: `id_admin` → Administrador |
+| **Organização** | `cnpj`, `nome`, `tipo`, `data_criacao`, `id_admin`, `quant_func` **(derivado)** | PK: `cnpj`. FK: `id_admin` → Administrador |
 | **Administrador** | `id_admin`, `nome`, `cpf`, `data_nasc`, `especialidade` | PK: `id_admin`. `cpf` único. Não é Integrante |
-| **Departamento** | `id_departamento`, `nome`, `sigla`, `email`, `telefone`, `quant_func_dep` *(derivado)*, `cnpj`, `id_gerente` | PK: `id_departamento`. FKs: `cnpj` → Organização; `id_gerente` → Gerente |
-| **Integrante** (supertipo) | `matricula`, `nome`, `cpf`, `data_nasc`, `telefone`, `email`, `cargo`, `id_departamento` | PK: `matricula`. `cpf` único. FK: `id_departamento` → Departamento |
-| **Tutor** (subtipo) | `matricula`, `quant_maxima_integrantes`, `quant_integrantes` *(derivado)* | PK/FK: `matricula` → Integrante.|
+| **Departamento** | `id_departamento`, `nome`, `sigla`, `email`, `telefone`, `quant_func_dep` **(derivado)**, `cnpj`, `id_gerente` | PK: `id_departamento`. FKs: `cnpj` → Organização; `id_gerente` → Gerente |
+| **Integrante** (supertipo) | `matricula`, `nome`, `cpf`, `data_nasc`, `telefone` **(multivalorado)**, `email`, `cargo`, `id_departamento` | PK: `matricula`. `cpf` único. FK: `id_departamento` → Departamento |
+| **Tutor** (subtipo) | `matricula`, `quant_maxima_integrantes`, `quant_integrantes` **(derivado)** | PK/FK: `matricula` → Integrante.|
 | **Gerente** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante |
 | **Professor** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante|
 | **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria` | PK composta: `id_departamento` (FK identificadora) + `numero_curso` (chave parcial, 1, 2, 3... dentro de cada departamento)|
@@ -72,22 +72,22 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | # | Relacionamento | Entidade A (mín,máx) | Entidade B (mín,máx) | Tipo | Atributos do relacionamento |
 |---|---|---|---|---|---|
 | 1 | ADMINISTRA | Organização (1,1) | Administrador (1,1) | 1:1 | |
-| 2 | POSSUI | Organização (1,1) | Departamento (1,N) | 1:N | |
-| 3 | GERENCIA | Departamento (1,1) | Gerente (1,1) | 1:1 |  |
-| 4 | LOTA | Departamento (1,1) | Integrante (1,N) | 1:N | |
-| 5 | OFERECE | Departamento (1,1) | Curso (0,N) | 1:N | |
+| 2 | POSSUI | Organização (0,N) | Departamento (1,1) | 1:N | |
+| 3 | GERENCIA | Departamento (0,1) | Gerente (0,1) | 1:1 |  |
+| 4 | LOTA | Departamento (0,N) | Integrante (1,1) | 1:N | |
+| 5 | OFERECE | Departamento (0,N) | Curso (1,1) | 1:N | |
 | 6 | LECIONA | Professor (0,N) | Curso (0,N) | N:M | `data_inicio` |
-| 7 | CURSA | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
-| 8 | ACOMPANHA | Tutor (0,1) | Integrante (0,N) | 1:N | |
+| 7 | CURSA | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`|
+| 8 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
 
 
 ### Regras
 
 -  A Organização tem exatamente 1 Administrador, e cada Administrador administra apenas 1 Organização. O Administrador **não** é Integrante.
 -  A Organização tem N Departamentos, e cada Departamento pertence a exatamente 1 Organização.
--  Somente o Administrador cria Departamentos e designa Gerentes. *(regra de aplicação)*
+-  Somente o Administrador cria Departamentos e designa Gerentes. **(regra de aplicação)**
 -  Cada Departamento tem exatamente 1 Gerente, e cada Gerente gerencia somente 1 Departamento, o mesmo em que está lotado.
--  O Administrador não cria cursos; somente o Gerente do departamento cria cursos e atividades práticas. *(regra de aplicação)*
+-  O Administrador não cria cursos; somente o Gerente do departamento cria cursos e atividades práticas. **(regra de aplicação)**
 -  Todo Integrante pertence a **exatamente 1** Departamento.
 -  A hierarquia de Integrante é parcial; um integrante pode ou não pertencer a um subtipo.
 -  Um Tutor acompanha N novos integrantes; cada novo integrante tem no máximo 1 Tutor. Tutor e integrante devem ser do **mesmo** Departamento.
