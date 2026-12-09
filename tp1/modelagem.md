@@ -195,8 +195,22 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ## Normalização (DFs + 1FN/2FN/3FN com justificativa)
 ### DFs
-A maior parte das tabelas utiliza chaves primárias únicas(não compostas), eliminando a existência de dependências parciais, ou seja, predomina nas tabelas depências funcionais e funcionais totais.
-A tabele Cursa possui chave composta(`matricula_integrante` e `Num_curs`), mas todo atributo depende integralmente da junção dessas duas chaves primárias, e não apenas de uma, excluindo dependência parcial.
+A maior parte das tabelas utiliza chaves primárias únicas(não compostas), eliminando a existência de dependências parciais, ou seja, predomina nas tabelas depências funcionais e funcionais totais.<br>
+Todas os atributos chaves determinam os demais atributos não_chaves:
+- **Organizacao**: `CNPJ` →  `Nome`, `Tipo`, `Data_criacao`, `id_admin`
+- **Administrador** : `id_admin` → `Nome`, `CPF`, `Data_nasc`, `Especialidade`
+- **Departamento**: `id_depart` → `Nome`, `Telefone`, `Sigla`,  `Email`, `Matricula_gerente`, `CNPJ`
+- **Integrante**:  `Matricula` → `CPF`, `Nome`, `Data_nasc`, `Cargo`, `Email`, `id_depart`
+- **Telefone**: `Matricula`, `Telefone` → (nenhum atributo não-chave; a tabela só tem a PK composta)
+- **Tutor**: `Matricula` → `Quant_maxima_integrante`
+- **Gerente**: `Matricula` → `Especialidade`
+- **Professor**: `Matricula` → `Especialidade`
+- **Curso**: `id_departamento`, `Num_curso` → `Nome`, `Carga_horaria`
+- **Leciona**: `Matricula_professor`, `Num_curso` → `data_inicio`
+- **Cursa**: `Matricula_integrante`,  `Num_curso` → `data_inicio`, `data_conclusao`, `progresso`, `concluido`
+- **Acompanha**: `Matricula_integrante` → `Matricula_tutor` <br>
+
+A tabela Cursa possui chave composta(`matricula_integrante` e `Num_curs`), mas todo atributo depende integralmente da junção dessas duas chaves primárias, e não apenas de uma, excluindo dependência parcial.<br>
 Os atributos não-chaves de todas as tabelas(ex.: `Departamento` com `Matricula_gerente` e `CNPJ_`) não determinam outros atributos, excluindo dependências transitivas.
 
 ### 1FN
