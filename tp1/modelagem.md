@@ -227,7 +227,122 @@ Como falado no tópico de DFs, todas os atributos não-chaves dependem exclusiva
 
 ## Amostra mínima de dados (5–10 tuplas relevantes) em formato de tabela
 
+### ADMINISTRADOR (5 tuplas)
 
+| id_admin | nome | cpf | data_nasc | especialidade |
+|---|---|---|---|---|
+| 1 | Marcos Ribeiro | 200.000.001-01 | 1976-03-08 | Gestão Empresarial |
+| 2 | Patrícia Gondim | 200.000.002-02 | 1983-09-21 | Administração Pública |
+| 3 | Francisco Leandro | 200.000.003-03 | 1970-01-30 | Cooperativismo e Gestão |
+| 4 | Débora Matos | 200.000.004-04 | 1979-06-12 | Administração Escolar |
+| 5 | Samuel Pinheiro | 200.000.005-05 | 1988-11-17 | Empreendedorismo e Inovação |
+
+### ORGANIZACAO (5 tuplas)
+
+| cnpj | nome | tipo | data_criacao | id_admin | quant_func *(derivado)* |
+|---|---|---|---|---|---|
+| 33.333.333/0001-33 | Nordeste Digital Ltda. | Empresa privada | 2012-06-15 | 1 | 4 |
+| 44.444.444/0001-44 | Instituto Cariri Aprende | Instituição pública | 2008-03-20 | 2 | 2 |
+| 55.555.555/0001-55 | Cooperativa Sertão Conectado | Cooperativa | 2019-12-31 | 3 | 2 |
+| 66.666.666/0001-66 | Escola Técnica Vale do Salgado | Instituição pública | 2020-01-10 | 4 | 1 |
+| 77.777.777/0001-77 | Mandacaru Labs | Empresa privada | 2022-09-05 | 5 | 1 |
+
+### DEPARTAMENTO (6 tuplas)
+
+| id_departamento | nome | sigla | email | telefone | quant_func *(derivado)* | cnpj | id_gerente |
+|---|---|---|---|---|---|---|---|
+| D01 | Desenvolvimento de Software | DEV | dev@nordestedigital.exemplo.com | (88) 3600-0001 | 2 | 33.333.333/0001-33 | 3001 |
+| D02 | Gestão de Pessoas | GP | gp@nordestedigital.exemplo.com | (88) 3600-0002 | 2 | 33.333.333/0001-33 | 3002 |
+| D03 | Secretaria Acadêmica | SEA | sea@caririaprende.exemplo.org | (88) 3600-0003 | 2 | 44.444.444/0001-44 | 3003 |
+| D04 | Atendimento ao Cooperado | ATC | atc@sertaoconectado.exemplo.coop | (88) 3600-0004 | 2 | 55.555.555/0001-55 | 3004 |
+| D05 | Coordenação Pedagógica | CPE | cpe@etvalesalgado.exemplo.edu | (88) 3600-0005 | 1 | 66.666.666/0001-66 | 3005 |
+| D06 | Recursos Humanos | RH | rh@mandacarulabs.exemplo.com | (88) 3600-0006 | 1 | 77.777.777/0001-77 | 3006 |
+
+### INTEGRANTE (10 tuplas)
+
+| matricula | nome | cpf | data_nasc | telefone | email | cargo | id_departamento | matricula_tutor |
+|---|---|---|---|---|---|---|---|---|
+| 3001 | Rodrigo Albuquerque | 100.000.001-01 | 1979-04-17 | (88) 98888-0001 | rodrigo.albuquerque@exemplo.com | Gerente de Desenvolvimento | D01 | NULL |
+| 3002 | Beatriz Almeida | 100.000.002-02 | 1981-12-22 | (88) 98888-0002 | beatriz.almeida@exemplo.com | Gerente de Gestão de Pessoas | D02 | NULL |
+| 3003 | Carlos Eduardo Lima | 100.000.003-03 | 1972-08-30 | (88) 98888-0003 | carlos.lima@exemplo.org | Secretário Acadêmico | D03 | NULL |
+| 3004 | Renata Cavalcanti | 100.000.004-04 | 1985-02-14 | (88) 98888-0004 | renata.cavalcanti@exemplo.coop | Gerente de Atendimento | D04 | NULL |
+| 3005 | Marcelo Quintino | 100.000.005-05 | 1977-09-03 | (88) 98888-0005 | marcelo.quintino@exemplo.edu | Coordenador Pedagógico | D05 | NULL |
+| 3006 | Sônia Brito | 100.000.006-06 | 1974-12-05 | (88) 98888-0006 | sonia.brito@exemplo.com | Gerente de Recursos Humanos | D06 | NULL |
+| 3007 | Mateus Oliveira | 100.000.007-07 | 2000-10-14 | (88) 98888-0007 | mateus.oliveira@exemplo.com | Desenvolvedor Júnior | D01 | 3001 |
+| 3008 | Júlia Ferreira | 100.000.008-08 | 1998-05-03 | (88) 98888-0008 | julia.ferreira@exemplo.com | Assistente de Pessoas | D02 | 3002 |
+| 3009 | Pedro Henrique Sousa | 100.000.009-09 | 2002-12-11 | (88) 98888-0009 | pedro.sousa@exemplo.org | Auxiliar de Secretaria | D03 | 3003 |
+| 3010 | Aline Rodrigues | 100.000.010-10 | 1999-07-26 | (88) 98888-0010 | aline.rodrigues@exemplo.coop | Atendente | D04 | 3004 |
+
+### TUTOR (5 tuplas)
+
+| matricula | quant_integrantes *(derivado)* |
+|---|---|
+| 3001 | 1 |
+| 3002 | 1 |
+| 3003 | 1 |
+| 3004 | 1 |
+| 3005 | 0 |
+
+### GERENTE (6 tuplas)
+
+| matricula | especialidade |
+|---|---|
+| 3001 | Engenharia de Software e Gestão de Equipes |
+| 3002 | Desenvolvimento Organizacional |
+| 3003 | Administração Acadêmica |
+| 3004 | Gestão do Atendimento |
+| 3005 | Gestão Pedagógica |
+| 3006 | Gestão de Pessoas e Recrutamento |
+
+### PROFESSOR (5 tuplas)
+
+| matricula | especialidade | numero_curso |
+|---|---|---|
+| 3001 | Engenharia de Software | 1 |
+| 3002 | Gestão de Pessoas e Cultura Organizacional | 1 |
+| 3003 | Gestão Acadêmica | 1 |
+| 3004 | Atendimento e Relacionamento com Clientes | 1 |
+| 3005 | Didática e Metodologias Ativas | 1 |
+
+### CURSO (8 tuplas)
+
+| id_departamento | numero_curso | nome | carga_horaria | matricula_professor |
+|---|---|---|---|---|
+| D01 | 1 | Onboarding Técnico e Ferramentas | 6 | 3001 |
+| D01 | 2 | Cultura e Boas Práticas da Equipe | 4 | 3001 |
+| D02 | 1 | Políticas e Benefícios da Organização | 3 | 3002 |
+| D02 | 2 | Código de Conduta e Ética | 2 | 3002 |
+| D03 | 1 | Sistemas e Fluxos da Secretaria | 5 | 3003 |
+| D03 | 2 | Atendimento ao Público Acadêmico | 4 | 3003 |
+| D04 | 1 | Padrões de Atendimento ao Cooperado | 6 | 3004 |
+| D05 | 1 | Metodologias de Ensino Ativas | 8 | 3005 |
+
+### LECIONA (10 tuplas)
+
+| matricula_professor | id_departamento | numero_curso | data_inicio |
+|---|---|---|---|
+| 3001 | D01 | 1 | 2026-01-12 |
+| 3001 | D01 | 2 | 2026-01-12 |
+| 3002 | D02 | 1 | 2026-01-14 |
+| 3002 | D02 | 2 | 2026-01-14 |
+| 3003 | D03 | 1 | 2026-01-19 |
+| 3003 | D03 | 2 | 2026-01-19 |
+| 3004 | D04 | 1 | 2026-01-21 |
+| 3005 | D05 | 1 | 2026-01-26 |
+| 3002 | D01 | 2 | 2026-02-16 |
+| 3005 | D03 | 2 | 2026-02-23 |
+
+### CURSA (7 tuplas)
+
+| matricula | id_departamento | numero_curso | data_inicio | data_conclusao | progresso | concluido |
+|---|---|---|---|---|---|---|
+| 3007 | D01 | 1 | 2026-02-02 | 2026-02-06 | 100 | TRUE |
+| 3007 | D01 | 2 | 2026-02-09 | NULL | 70 | FALSE |
+| 3008 | D02 | 1 | 2026-02-03 | 2026-02-04 | 100 | TRUE |
+| 3008 | D02 | 2 | 2026-02-10 | 2026-02-12 | 100 | TRUE |
+| 3009 | D03 | 1 | 2026-02-05 | NULL | 40 | FALSE |
+| 3009 | D03 | 2 | 2026-02-16 | NULL | 0 | FALSE |
+| 3010 | D04 | 1 | 2026-02-04 | 2026-02-18 | 100 | TRUE |
 
 ## 3–5 consultas em linguagem natural que o BD deve responder
 
