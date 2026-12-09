@@ -38,7 +38,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | RBD08 | Armazenar os integrantes da instituição             | Armazenar os integrantes da organização, com sua associação com o departamento (matricula, nome, cpf, data de nascimento, e-mail, contato, cargo ou vínculo, departamento que ele está incluído, tutor, status da integração, data prevista para fim da integração)           |
 | RBD09 | Armazenar o ranking de conhecimento                 | Armazenar o ranking de conhecimento dos integrantes (cpf do integrante, quantidade de cursos concluidos, posição no ranking, carga horária total de cursos estudados)                                 |
 | RBD10 | Armazenar o progresso dos cursos dos integrantes    | Armazenar o progresso dos cursos feitos pelos integrantes (entidade fraca) (cpf do integrante, código do curso, progresso, concluído (True or False)) |
-| RBD11 | Armazenar dados dos processos internos para consulta    | Catalogar os processos organizacionais (identificador, título, objetivo, passo a passo, público-alvo, prazo médio e data de atualização) e os documentos de apoio (manuais, normativas e formulários, tipo, link/conteúdo e data de publicação) |
+
 
 
 ## MER (texto/tabela com entidades, atributos, chaves, relacionamentos, regras)
@@ -51,12 +51,12 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 |---|---|---|
 | **Organização** | `cnpj`, `nome`, `tipo`, `data_criacao`, `id_admin`, `quant_func` *(derivado)* | PK: `cnpj`. FK: `id_admin` → Administrador |
 | **Administrador** | `id_admin`, `nome`, `cpf`, `data_nasc`, `especialidade` | PK: `id_admin`. `cpf` único. Não é Integrante |
-| **Departamento** | `id_departamento`, `nome`, `sigla`, `email`, `telefone`, `quant_func` *(derivado)*, `cnpj`, `id_gerente` | PK: `id_departamento`. FKs: `cnpj` → Organização; `id_gerente` → Gerente |
+| **Departamento** | `id_departamento`, `nome`, `sigla`, `email`, `telefone`, `quant_func_dep` *(derivado)*, `cnpj`, `id_gerente` | PK: `id_departamento`. FKs: `cnpj` → Organização; `id_gerente` → Gerente |
 | **Integrante** (supertipo) | `matricula`, `nome`, `cpf`, `data_nasc`, `telefone`, `email`, `cargo`, `id_departamento` | PK: `matricula`. `cpf` único. FK: `id_departamento` → Departamento |
-| **Tutor** (subtipo) | `matricula`, `quant_integrantes` *(derivado)* | PK/FK: `matricula` → Integrante.|
+| **Tutor** (subtipo) | `matricula`, `quant_maxima_integrantes`, `quant_integrantes` *(derivado)* | PK/FK: `matricula` → Integrante.|
 | **Gerente** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante |
-| **Professor** (subtipo) | `matricula`, `especialidade`, `numero_curso` | PK/FK: `matricula` → Integrante; FK: `numero_curso` → Curso |
-| **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria`, `matricula_professor` | PK composta: `id_departamento` (FK identificadora) + **`numero_curso` (chave parcial**, 1, 2, 3... dentro de cada departamento). FK: `matricula_professor` → Professor |
+| **Professor** (subtipo) | `matricula`, `especialidade` | PK/FK: `matricula` → Integrante|
+| **Curso** (entidade **fraca** de Departamento) | `id_departamento`, `numero_curso`, `nome`, `carga_horaria` | PK composta: `id_departamento` (FK identificadora) + `numero_curso` (chave parcial, 1, 2, 3... dentro de cada departamento)|
 
 ### Hierarquia (generalização/especialização)
 
@@ -75,9 +75,10 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | 2 | POSSUI | Organização (1,1) | Departamento (1,N) | 1:N | |
 | 3 | GERENCIA | Departamento (1,1) | Gerente (1,1) | 1:1 |  |
 | 4 | LOTA | Departamento (1,1) | Integrante (1,N) | 1:N | |
-| 5 | LECIONA | Professor (0,N) | Curso (1,N) | N:N | `data_inicio` |
-| 6 | **CURSA** | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
-| 7 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
+| 5 | OFERECE | Departamento (1,1) | Curso (0,N) | 1:N | |
+| 6 | LECIONA | Professor (0,N) | Curso (0,N) | N:M | `data_inicio` |
+| 7 | CURSA | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
+| 8 | ACOMPANHA | Tutor (0,1) | Integrante (0,N) | 1:N | |
 
 
 ### Regras
@@ -98,10 +99,98 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 
 ## DER (imagem legível, notação Chen ou Crow’s Foot)
 
+[Link para o arquivo draw.io](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&viewer-ui=classic&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Diagrama%20Entidade-Relacionamento&dark=auto#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1zUQhJ_QU7Mr0MnwHlc_xT4Nyfjtw8QE3%26export%3Ddownload)
 
+![Diagrama Entidade-Relacionamento](https://drive.google.com/uc?export=view&id=1c0Ab3GHWcr4oQeoSFMJ398pI2Gr_Qnba)
 
 ## Esquema Relacional (tabelas, colunas, PK/FK, observações)
+### Organização
+| CNPJ_(PK) | Nome | Tipo | Data_criacao | id_admin_(FK/UNIQUE) → Administrador |
+|:---:|---|---|:---:|:---:|
+| | | | | | |
 
+- O atributo Quant_func é do tipo derivado e não é armazenado na tabela Organização.
+
+### Administrador
+| id_admin_(PK) | Nome | CPF_(UNIQUE) | Data_nasc | Especialidade |
+|:---:|---|---|---|---|
+| | | | | |
+
+### Departamento
+| id_depart_(PK) | Nome | Telefone | Sigla | Email | Matricula_gerente_(FK/UNIQUE) → Gerente| CNPJ_(FK) → Organização |
+|:---:|---|:---:|:---:|:---|:---:|:---:|
+| | | | | | | | |
+| | | | | | | | |
+
+- O atributo Quant_func_dep é do tipo derivado e não é armazenado na tabela Departamento.
+
+### Integrante
+| Matricula_(PK) | CPF_(UNIQUE) | Nome | Data_nasc | Cargo | Email | id_depart_(FK) → Departamento |
+|:---:|:---:|:---|:---:|:---|:---:|:---:|
+| | | | | | | | |
+| | | | | | | | |
+
+
+### Telefone (Multivalorado)
+| Matricula_(PK/FK) → Integrante | Telefone_(PK)|
+|:---:|:---:|
+| | | | | | | | |
+| | | | | | | | |
+
+- O Tabela Telefone é do tipo multivalorado (cada integrante pode ter mais de um telefône).
+
+
+### Tutor
+| Matricula_(PK/FK) → Integrante | Quant_máxima_integrante |
+|:---:|:---:|
+| | |
+| | |
+
+- O atributo Quant_integrantes é do tipo derivado e não é armazenado na tabela Tutor.
+
+### Gerente
+| Matricula_(PK/FK) → Integrante | Especialidade |
+|:---:|:---:|
+| | |
+| | |
+
+### Professor
+| Matricula_(PK/FK) → Integrante | Especialidade |
+|:---:|:---|
+| | |
+| | |
+
+
+### Curso
+| id_departamento_(PK/FK) → Departamento | Num_curso_(PK) | Nome | Carga_horária |
+|:---:|:---:|:---|:---:|
+| | | | | |
+| | | | | |
+
+- Curso é entidade fraca: depende de Departamento para ser identificado. Sua PK é composta por (id_departamento, Num_curso).
+
+
+### Leciona
+| Matricula_professor_(PK/FK) → Professor | Num_curso_(PK/FK) → Curso | data_inicio |
+|:---:|:---:|:---:|
+| | | |
+| | | |
+
+- A tabela Curso possui chave primária composta por (id_departamento, Num_curso).
+
+### Cursa
+| Matricula_integrante_(PK/FK) → Integrante | Num_curso_(PK/FK) → Curso | data_inicio | data_conclusao | progresso | concluido |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| | | | | | |
+| | | | | | |
+
+- A tabela Curso possui chave primária composta por (id_departamento, Num_curso).
+
+### Acompanha
+| Matricula_integrante_(PK/FK) → Integrante | Matricula_Tutor_(FK) → Tutor |
+|:---:|:---:|
+| | | | | | |
+| | | | | | |
 
 
 ## Normalização (DFs + 1FN/2FN/3FN com justificativa)
