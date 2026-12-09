@@ -334,15 +334,15 @@ Como falado no tópico de DFs, todas os atributos não-chaves dependem exclusiva
 
 ### CURSA (7 tuplas)
 
-| matricula | id_departamento | numero_curso | data_inicio | data_conclusao | progresso | concluido |
-|---|---|---|---|---|---|---|
-| 3007 | D01 | 1 | 2026-02-02 | 2026-02-06 | 100 | TRUE |
-| 3007 | D01 | 2 | 2026-02-09 | NULL | 70 | FALSE |
-| 3008 | D02 | 1 | 2026-02-03 | 2026-02-04 | 100 | TRUE |
-| 3008 | D02 | 2 | 2026-02-10 | 2026-02-12 | 100 | TRUE |
-| 3009 | D03 | 1 | 2026-02-05 | NULL | 40 | FALSE |
-| 3009 | D03 | 2 | 2026-02-16 | NULL | 0 | FALSE |
-| 3010 | D04 | 1 | 2026-02-04 | 2026-02-18 | 100 | TRUE |
+| matricula | numero_curso | data_inicio | data_conclusao | progresso | concluido |
+|---|---|---|---|---|---|
+| 3007 | 1 | 2026-02-02 | 2026-02-06 | 100 | TRUE |
+| 3007 | 2 | 2026-02-09 | NULL | 70 | FALSE |
+| 3008 | 1 | 2026-02-03 | 2026-02-04 | 100 | TRUE |
+| 3008 | 2 | 2026-02-10 | 2026-02-12 | 100 | TRUE |
+| 3009 | 1 | 2026-02-05 | NULL | 40 | FALSE |
+| 3009 | 2 | 2026-02-16 | NULL | 0 | FALSE |
+| 3010 | 1 | 2026-02-04 | 2026-02-18 | 100 | TRUE |
 
 ## 3–5 consultas em linguagem natural que o BD deve responder
 
