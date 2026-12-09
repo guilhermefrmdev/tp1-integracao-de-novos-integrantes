@@ -77,7 +77,7 @@ Como forma de fomento a realização dos treinamentos, terá um ranking de conhe
 | 4 | LOTA | Departamento (0,N) | Integrante (1,1) | 1:N | |
 | 5 | OFERECE | Departamento (0,N) | Curso (1,1) | 1:N | |
 | 6 | LECIONA | Professor (0,N) | Curso (0,N) | N:M | `data_inicio` |
-| 7 | CURSA | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`, `concluido` |
+| 7 | CURSA | Integrante (0,N) | Curso (0,N) | N:M | `data_inicio`, `data_conclusao`, `progresso`|
 | 8 | ACOMPANHA | Tutor (0,N) | Integrante (0,1) | 1:N | |
 
 
